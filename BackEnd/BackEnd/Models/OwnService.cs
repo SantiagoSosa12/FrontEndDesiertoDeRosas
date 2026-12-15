@@ -1,9 +1,18 @@
 using Amazon.DynamoDBv2.DataModel;
-
 namespace BackEnd.Models;
 [DynamoDBTable("Service")]
-public class Service
+public class OwnService
 {
+    public OwnService(int serviceId, string name, string description, decimal price, string category, string imageUrl)
+    {
+        ServiceId = serviceId;
+        Name = name;
+        Description = description;
+        Price = price;
+        Category = category;
+        ImageUrl = imageUrl;
+    }
+
     [DynamoDBHashKey("id")]
     public int ServiceId { get; set; }
     [DynamoDBRangeKey("name")]

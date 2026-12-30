@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: frontend
+        working-directory: Front
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5

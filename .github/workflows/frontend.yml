@@ -1,0 +1,30 @@
+name: Frontend
+on:
+  push:
+    branches: [main]
+    paths: ['frontend/**', '.github/workflows/frontend.yml']
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run build
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_FRONTEND }}
+          aws-region: us-east-1
+      - run: aws s3 sync dist s3://desert-of-roses --delete --exclude "catalog/*" --exclude "assets/*" --dryrun
+      - run: aws cloudfront create-invalidation --distribution-id E37AYFT5L156XU --paths "Front"

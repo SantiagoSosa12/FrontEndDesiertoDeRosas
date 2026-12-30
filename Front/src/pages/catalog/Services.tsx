@@ -14,9 +14,9 @@ function Services() {
 
     return (
         <div>
-            <h1>
+            <h4>
                 {serviceItems}
-            </h1>
+            </h4>
         </div> 
     );
 }

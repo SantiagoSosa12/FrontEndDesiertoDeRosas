@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace BackEnd.Controller;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route("api/services")]
 public class ServiceController: ControllerBase
 {
     private readonly DynamoDbService _dynamoDbService;
@@ -18,6 +18,7 @@ public class ServiceController: ControllerBase
     public async Task<IActionResult> GetServices()
     {
         var services = await _dynamoDbService.GetServicesAsync();
+        Response.Headers.Append("X-App-Version", "v2");
         return Ok(services);
     }
 }

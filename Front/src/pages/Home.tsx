@@ -1,4 +1,5 @@
 import { Typography } from "@mui/material"
+import Services from "./catalog/Services"
 
 export const Home = () => {
   return (
@@ -9,6 +10,7 @@ export const Home = () => {
       <Typography variant="subtitle1" sx={{ fontSize: 49 }}>
         AGRUPACIÓN MUSICAL
       </Typography>
+      <Services />
     </div>
   )
 }

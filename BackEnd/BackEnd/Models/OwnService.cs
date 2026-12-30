@@ -3,14 +3,14 @@ namespace BackEnd.Models;
 [DynamoDBTable("Service")]
 public class OwnService
 {
-    public OwnService(int serviceId, string name, string description, decimal price, string category, string imageUrl)
+    public OwnService(int serviceId, string name, string description, decimal price, string category, List<string> imageUrls)
     {
         ServiceId = serviceId;
         Name = name;
         Description = description;
         Price = price;
         Category = category;
-        ImageUrl = imageUrl;
+        ImageUrls = imageUrls;
     }
 
     [DynamoDBHashKey("id")]
@@ -23,6 +23,6 @@ public class OwnService
     public decimal Price { get; set; }
     [DynamoDBProperty("category")]
     public string Category { get; set; }
-    [DynamoDBProperty("image_url")]
-    public string ImageUrl { get; set; }
+    [DynamoDBProperty("image_urls")]
+    public List<String> ImageUrls { get; set; }
 }

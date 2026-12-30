@@ -14,7 +14,7 @@ public class Presentation
 
     [DynamoDBHashKey("id")]
     public  int PresentationId { get; set; }
-    [DynamoDBProperty("name")]
+    [DynamoDBRangeKey("name")]
     public  string Name { get; set; }
     [DynamoDBProperty("date")]
     public  DateTime Date { get; set; }

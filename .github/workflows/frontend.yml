@@ -23,6 +23,8 @@ jobs:
       - run: corepack enable
       - run: yarn install --frozen-lockfile
       - run: yarn build
+        env:
+          VITE_API_URL: ${{ vars.VITE_API_URL }}
       - uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: ${{ secrets.AWS_ROLE_FRONTEND }}

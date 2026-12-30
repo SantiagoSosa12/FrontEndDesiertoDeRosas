@@ -21,4 +21,5 @@ jobs:
         with:
           role-to-assume: ${{ secrets.AWS_ROLE_BACKEND }}
           aws-region: us-east-1
+      - run: dotnet tool install -g Amazon.Lambda.Tools
       - run: dotnet lambda deploy-function function_desert_of_roses --project-location backend/BackEnd --function-runtime dotnet10 --function-handler BackEnd --function-memory-size 512 --function-timeout 30 --tracing-mode Active --region us-east-1

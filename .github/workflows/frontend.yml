@@ -20,8 +20,9 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
-      - run: npm ci
-      - run: npm run build
+      - run: corepack enable
+      - run: yarn install --frozen-lockfile
+      - run: yarn build
       - uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: ${{ secrets.AWS_ROLE_FRONTEND }}

@@ -28,4 +28,4 @@ jobs:
           role-to-assume: ${{ secrets.AWS_ROLE_FRONTEND }}
           aws-region: us-east-1
       - run: aws s3 sync dist s3://desert-of-roses --delete --exclude "catalog/*" --exclude "assets/*" --dryrun
-      - run: aws cloudfront create-invalidation --distribution-id E37AYFT5L156XU --paths "Front"
+      - run: aws cloudfront create-invalidation --distribution-id E37AYFT5L156XU --paths '/*'

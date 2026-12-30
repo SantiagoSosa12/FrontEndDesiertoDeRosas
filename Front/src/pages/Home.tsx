@@ -8,7 +8,7 @@ export const Home = () => {
         Desierto de Rosas.
       </Typography>
       <Typography variant="subtitle1" sx={{ fontSize: 49 }}>
-        AGRUPACIÓN MUSICAL.
+        AGRUPACIÓN MUSICAL
       </Typography>
       <Services />
     </div>

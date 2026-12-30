@@ -2,7 +2,7 @@ name: Frontend
 on:
   push:
     branches: [main]
-    paths: ['frontend/**', '.github/workflows/frontend.yml']
+    paths: ['Front/**', '.github/workflows/frontend.yml']
   workflow_dispatch:
 
 permissions:
